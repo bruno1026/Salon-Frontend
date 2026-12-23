@@ -517,11 +517,45 @@ const openEditModal = (prod: any) => {
   showModal.value = true;
 };
 
-const handleFileUpload = (e: Event) => {
-  const file = (e.target as HTMLInputElement).files?.[0];
-  if (file) {
-    // Simulación de Cloudinary upload URL de muestra
-    form.value.imageUrl = `https://res.cloudinary.com/appsalon/image/upload/${file.name}`;
+const handleFileUpload = async (e: Event) => {
+  const input = e.target as HTMLInputElement;
+  const file = input.files?.[0];
+  if (!file) return;
+
+  submitting.value = true;
+  try {
+    const formData = new FormData();
+    formData.append('image', file);
+
+    const res = await fetch(`${apiUrl}/upload/image`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${authStore.accessToken}`,
+      },
+      body: formData,
+    });
+
+    const data = await res.json();
+    if (!res.ok || !data.url) {
+      throw new Error(data.error || 'No se pudo subir la imagen a Cloudinary');
+    }
+
+    form.value.imageUrl = data.url;
+    Swal.fire({
+      icon: 'success',
+      title: 'Imagen subida a Cloudinary',
+      timer: 1400,
+      showConfirmButton: false,
+    });
+  } catch (err: any) {
+    Swal.fire({
+      icon: 'error',
+      title: 'Error al subir imagen',
+      text: err.message || 'Verifica el formato (JPG, PNG, WEBP) y tamaño máximo de 5MB.',
+    });
+  } finally {
+    submitting.value = false;
+    input.value = '';
   }
 };
 
