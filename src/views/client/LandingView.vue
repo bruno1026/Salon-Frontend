@@ -88,8 +88,8 @@
           <div style="position: relative; width: 100%; display: flex; justify-content: center;">
             <div style="position: relative; width: 100%; max-width: 440px; height: clamp(320px, 42vh, 480px); border-radius: 220px 220px 24px 24px; overflow: hidden; box-shadow: 0 16px 36px rgba(0,0,0,0.25); border: 4px solid #ffffff;" class="dark:border-slate-700">
               <img
-                src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80"
-                alt="AppSalon Espacio Principal (Temporal)"
+                :src="LANDING_ABOUT_IMAGE"
+                alt="AppSalon Espacio Principal"
                 style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;"
                 class="hover:scale-105"
               />
@@ -360,7 +360,7 @@
 
             <!-- Feed Social Grid -->
             <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem;">
-              <div v-for="(img, idx) in landingData.socialGridImages" :key="idx" style="border-radius: 20px; overflow: hidden; height: clamp(160px, 25vw, 220px); box-shadow: 0 8px 20px rgba(0,0,0,0.08);" @click="activeLightboxItem = img" class="cursor-pointer">
+              <div v-for="(img, idx) in landingData.socialGridImages" :key="idx" style="border-radius: 20px; overflow: hidden; height: clamp(160px, 25vw, 220px); box-shadow: 0 8px 20px rgba(0,0,0,0.08);" @click="openCustomLightbox(img)" class="cursor-pointer">
                 <img :src="img.mediaUrl" alt="Feed Social" style="width: 100%; height: 100%; object-fit: cover;" />
               </div>
             </div>
@@ -564,7 +564,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
 import { useRouter } from 'vue-router';
 import { Swiper, SwiperSlide } from 'swiper/vue';
 import { Navigation, Autoplay, EffectFade, Pagination } from 'swiper/modules';
@@ -578,6 +578,11 @@ import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
 
 import dedoImg from '../../assets/dedo.png';
+import {
+  LANDING_ABOUT_IMAGE,
+  LANDING_HERO_SLIDES,
+  LANDING_BENTO_GALLERY,
+} from '../../config/landingMedia';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -599,84 +604,16 @@ const landingData = ref<any>({
   phones: ['+52 33 1234 5678', '+52 33 8765 4321'],
 });
 
-const defaultHeroSlides = [
-  {
-    mediaUrl: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80',
-    mediaType: 'image',
-    eyebrowText: 'Bienvenida a tu espacio de belleza',
-    heading: 'Estilo, Arte & Elegancia en Cada Detalle',
-  },
-  {
-    mediaUrl: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1600&q=80',
-    mediaType: 'image',
-    eyebrowText: 'Especialistas Certificadas',
-    heading: 'Transformaciones Increíbles & Colorimetría Avanzada',
-  },
-  {
-    mediaUrl: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1600&q=80',
-    mediaType: 'image',
-    eyebrowText: 'Experiencia Exclusiva',
-    heading: 'Cuidado Capilar de Alta Gama & Tendencias',
-  }
-];
+const defaultHeroSlides = LANDING_HERO_SLIDES;
 
-const heroSlides = computed(() => {
+const heroSlides = computed<any[]>(() => {
   if (landingData.value?.heroSlides && landingData.value.heroSlides.length > 0) {
     return landingData.value.heroSlides;
   }
   return defaultHeroSlides;
 });
 
-const defaultBentoFallback = [
-  {
-    mediaUrl: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80',
-    title: 'Estilismo & Transformación Capilar',
-    category: 'Corte & Peinado',
-    description: 'Transformación integral con técnicas de degradado moderno, lavado nutritivo y peinado profesional de alta durabilidad.'
-  },
-  {
-    mediaUrl: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80',
-    title: 'Balayage & Colorimetría Avanzada',
-    category: 'Color & Luces',
-    description: 'Diseño de color personalizado con matices luminosos, manteniendo la salud del cabello con elixires de queratina orgánicos.'
-  },
-  {
-    mediaUrl: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80',
-    title: 'Brushing & Secado de Alta Gama',
-    category: 'Tratamientos & Estilo',
-    description: 'Modelado con cepillo térmico e hidratación intensiva para lograr brillo deslumbrante y sedosidad incomparable.'
-  },
-  {
-    mediaUrl: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=80',
-    title: 'Maquillaje & Peinado para Eventos',
-    category: 'Social & Novias',
-    description: 'Look de gala diseñado a la medida para ocasiones especiales con fijación de larga duración y acabado editorial.'
-  },
-  {
-    mediaUrl: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800&q=80',
-    title: 'Herramientas & Cuidado Térmico Profesional',
-    category: 'Equipo & Tecnología',
-    description: 'Utilizamos planchas y tenacillas cerámicas con control inteligente de temperatura para proteger la fibra capilar.'
-  },
-  {
-    mediaUrl: 'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80',
-    title: 'Corte Bob Elegante & Texturizado',
-    category: 'Diseño de Corte',
-    description: 'Corte estructural de precisión geométrica que resalta los rasgos faciales y brinda movimiento natural.'
-  },
-  {
-    mediaUrl: 'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=800&q=80',
-    title: 'Tratamiento de Reestructuración Capilar',
-    category: 'Cuidado Intensivo',
-    description: 'Riterapia de aminoácidos y colágeno para restaurar cabellos procesados o maltratados por el calor y químicos.'
-  },
-  {
-    mediaUrl: 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=800&q=80',
-    title: 'Rubios Platinados & Deco Responsable',
-    category: 'Color Profesional',
-    description: 'Decoloración segura paso a paso con protectores de puentes disulfuro para conseguir rubios luminosos sin daño.'
-  }
-];
+const defaultBentoFallback = LANDING_BENTO_GALLERY;
 
 const bentoItems = computed(() => {
   const items = landingData.value.workGallery || [];
@@ -710,18 +647,33 @@ const displayYears = ref(10);
 const displayClients = ref(5000);
 
 const activeLightboxIndex = ref<number | null>(null);
+const customLightboxItem = ref<any | null>(null);
 
 const activeLightboxItem = computed(() => {
+  if (customLightboxItem.value) return customLightboxItem.value;
   if (activeLightboxIndex.value === null) return null;
   return bentoItems.value[activeLightboxIndex.value] || null;
 });
 
 const openLightbox = (index: number) => {
+  customLightboxItem.value = null;
   activeLightboxIndex.value = index;
+};
+
+const openCustomLightbox = (item: any) => {
+  activeLightboxIndex.value = null;
+  customLightboxItem.value = {
+    mediaType: 'image',
+    title: 'Nuestro Trabajo en Redes',
+    category: 'Feed Social',
+    description: 'Descubre más estilos y resultados reales en nuestro estudio.',
+    ...item,
+  };
 };
 
 const closeLightbox = () => {
   activeLightboxIndex.value = null;
+  customLightboxItem.value = null;
 };
 
 const prevLightboxItem = (e?: Event) => {
@@ -737,10 +689,12 @@ const nextLightboxItem = (e?: Event) => {
 };
 
 const handleKeydown = (e: KeyboardEvent) => {
-  if (activeLightboxIndex.value === null) return;
+  if (activeLightboxIndex.value === null && !customLightboxItem.value) return;
   if (e.key === 'Escape') closeLightbox();
-  if (e.key === 'ArrowLeft') prevLightboxItem();
-  if (e.key === 'ArrowRight') nextLightboxItem();
+  if (activeLightboxIndex.value !== null) {
+    if (e.key === 'ArrowLeft') prevLightboxItem();
+    if (e.key === 'ArrowRight') nextLightboxItem();
+  }
 };
 
 const onSwiperInit = (swiper: any) => {
