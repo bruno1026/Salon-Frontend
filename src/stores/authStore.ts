@@ -18,6 +18,7 @@ export interface User {
   twoFactorEnabled: boolean;
   twoFactorMethod: string;
   verified: boolean;
+  avatar?: string;
 }
 
 export const useAuthStore = defineStore('auth', () => {

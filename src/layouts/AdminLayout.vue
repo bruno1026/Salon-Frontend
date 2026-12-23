@@ -221,7 +221,6 @@ import {
   BarChart3,
   Package,
   ShoppingCart,
-  FolderTree,
   Users,
   ShieldAlert,
   Globe,
@@ -297,7 +296,7 @@ const calculateUnread = () => {
 
 const initSocketListener = () => {
   if (socket) return;
-  socket = io({ credentials: true });
+  socket = io({ withCredentials: true });
 
   socket.on('appointment:created', (data) => {
     notifications.value.unshift({

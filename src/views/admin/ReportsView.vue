@@ -115,7 +115,7 @@ const revenueChartOptions = computed(() => ({
   chart: { toolbar: { show: false } },
   theme: { mode: themeStore.theme },
   colors: ['#10b981', '#3b82f6'],
-  stroke: { curve: 'smooth', width: 3 },
+  stroke: { curve: 'smooth' as const, width: 3 },
   xaxis: { categories: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4', 'Sem 5', 'Sem 6', 'Actual'] },
   dataLabels: { enabled: false },
 }));
@@ -133,7 +133,7 @@ const statusChartOptions = computed(() => ({
   theme: { mode: themeStore.theme },
   labels: ['Pendientes (Warning)', 'Confirmadas (Success)', 'Recordadas (Primary)', 'Canceladas (Danger)'],
   colors: ['#EAB308', '#22C55E', '#3B82F6', '#EF4444'],
-  legend: { position: 'bottom' },
+  legend: { position: 'bottom' as const },
 }));
 
 // Chart 3: Services Bar Options & Series

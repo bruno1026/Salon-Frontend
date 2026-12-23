@@ -19,7 +19,7 @@
           <input type="checkbox" :value="service._id" v-model="form.services" />
           <div style="flex: 1;">
             <div style="font-weight: 700; color: #1e293b;">{{ service.name }}</div>
-            <div style="font-size: 0.85rem; color: #64748b;">${{ service.price }} • {{ service.durationMinutes || service.duration || 60 }} min</div>
+            <div style="font-size: 0.85rem; color: #64748b;">${{ service.price }} • {{ service.durationMinutes || 60 }} min</div>
           </div>
         </label>
       </div>
