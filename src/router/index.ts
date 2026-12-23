@@ -4,8 +4,7 @@ import { useAuthStore } from '../stores/authStore';
 import PublicLayout from '../layouts/PublicLayout.vue';
 import AdminLayout from '../layouts/AdminLayout.vue';
 
-import LoginView from '../views/auth/LoginView.vue';
-import RegisterView from '../views/auth/RegisterView.vue';
+import AuthSplitView from '../views/auth/AuthSplitView.vue';
 import VerifyAccountView from '../views/auth/VerifyAccountView.vue';
 import Verify2FAView from '../views/auth/Verify2FAView.vue';
 import BookAppointmentView from '../views/client/BookAppointmentView.vue';
@@ -38,8 +37,8 @@ const routes: RouteRecordRaw[] = [
     children: [
       { path: '', name: 'landing', component: LandingView },
       { path: 'about', name: 'about', component: AboutView },
-      { path: 'login', name: 'login', component: LoginView },
-      { path: 'register', name: 'register', component: RegisterView },
+      { path: 'login', name: 'login', component: AuthSplitView },
+      { path: 'register', name: 'register', component: AuthSplitView },
       { path: 'verify-account', name: 'verify-account', component: VerifyAccountView },
       { path: 'verify-2fa', name: 'verify-2fa', component: Verify2FAView },
       {

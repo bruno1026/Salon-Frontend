@@ -180,13 +180,15 @@
       </div>
     </transition>
 
-    <!-- Main Content (Full-width en Landing & About, Max-Width 1720px en Páginas Internas) -->
+    <!-- Main Content (Full-width en Landing, About y Auth Split; Max-Width 1720px en Páginas Internas) -->
     <main
       :style="(isLanding || route.path === '/about') ? { width: '100%', margin: 0, padding: 0 } : undefined"
       :class="[
         (isLanding || route.path === '/about')
           ? ''
-          : 'w-full max-w-[1720px] mx-auto px-4 sm:px-8 xl:px-12 pt-24 pb-16 min-h-screen'
+          : isAuthPage
+            ? 'w-full pt-[68px] min-h-screen'
+            : 'w-full max-w-[1720px] mx-auto px-4 sm:px-8 xl:px-12 pt-24 pb-16 min-h-screen'
       ]"
     >
       <router-view />
@@ -223,6 +225,7 @@ const isScrolled = ref(false);
 const isMobileMenuOpen = ref(false);
 
 const isLanding = computed(() => route.path === '/');
+const isAuthPage = computed(() => route.path === '/login' || route.path === '/register');
 
 let lastScrollY = typeof window !== 'undefined' ? window.scrollY : 0;
 let isHeaderHidden = false;
