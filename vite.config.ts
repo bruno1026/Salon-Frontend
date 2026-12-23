@@ -23,7 +23,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     build: {
-      outDir: path.resolve(__dirname, '../backend/public'),
+      outDir: env.VITE_OUT_DIR ? path.resolve(__dirname, env.VITE_OUT_DIR) : 'dist',
       emptyOutDir: true,
     },
   };

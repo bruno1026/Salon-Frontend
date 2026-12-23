@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "build": "vite build",
     "build:desarrollo": "vite build --mode development",
     "build:staging": "vite build --mode staging",
     "build:produccion": "vite build --mode production",
