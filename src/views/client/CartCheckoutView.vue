@@ -95,7 +95,7 @@
             <ShoppingCart class="w-7 h-7 text-[#c43ec7]" /> Resumen de Carrito & Checkout
           </h1>
           <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-0.5">
-            Finaliza tu compra sin registro previo o vincula tus datos si ya eres cliente.
+            Revisa tus productos y confirma tu pedido con tu cuenta registrada.
           </p>
         </div>
 
@@ -110,17 +110,19 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <!-- Columna Izquierda: Formulario de Datos y Método de Pago (7 cols) -->
         <div class="lg:col-span-7 space-y-6">
-          <!-- 1. Aviso de Tipo de Comprador (Invitado vs Registrado) -->
-          <div v-if="!authStore.isAuthenticated" class="p-4 rounded-xl bg-purple-50 dark:bg-purple-950/40 border border-purple-200/80 dark:border-purple-800/80 flex items-start gap-3">
-            <Sparkles class="w-5 h-5 text-purple-600 dark:text-purple-400 flex-shrink-0 mt-0.5" />
+          <!-- 1. Aviso de Registro Requerido vs Sesión Iniciada -->
+          <div v-if="!authStore.isAuthenticated" class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/80 flex items-start gap-3">
+            <Sparkles class="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
             <div class="text-xs leading-relaxed">
-              <strong class="text-purple-900 dark:text-purple-200 block font-bold mb-0.5">
-                Comprando en Modo Invitado (Sin Registro)
+              <strong class="text-amber-900 dark:text-amber-200 block font-bold mb-0.5">
+                Registro requerido para comprar
               </strong>
-              <span class="text-purple-700 dark:text-purple-300">
-                Solo necesitamos tu nombre y WhatsApp para entregarte tu ticket. Si ya tienes cuenta de cliente, puedes
-                <router-link to="/login" class="underline font-bold hover:text-purple-900 dark:hover:text-white">Iniciar Sesión aquí</router-link>
-                para vincular tu historial.
+              <span class="text-amber-800 dark:text-amber-300">
+                Debes
+                <router-link to="/register" class="underline font-bold hover:text-amber-950 dark:hover:text-white">registrarte</router-link>
+                o
+                <router-link to="/login" class="underline font-bold hover:text-amber-950 dark:hover:text-white">iniciar sesión</router-link>
+                para guardar productos en tu carrito y finalizar tus compras.
               </span>
             </div>
           </div>
@@ -219,7 +221,9 @@
                 />
                 <div class="flex-1">
                   <div class="flex items-center justify-between">
-                    <strong class="text-sm font-bold text-slate-900 dark:text-white">💳 PayPal (Pago en Línea Automático)</strong>
+                    <strong class="text-sm font-bold text-slate-900 dark:text-white inline-flex items-center gap-2">
+                      <CreditCard class="w-4 h-4 text-[#c43ec7]" /> PayPal (Pago en Línea Automático)
+                    </strong>
                     <span class="text-[11px] font-bold text-emerald-600 bg-emerald-100 dark:bg-emerald-950 px-2 py-0.5 rounded">Inmediato</span>
                   </div>
                   <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -246,7 +250,9 @@
                 />
                 <div class="flex-1">
                   <div class="flex items-center justify-between">
-                    <strong class="text-sm font-bold text-slate-900 dark:text-white">📱 Terminal en Salón (Tarjeta al Recoger)</strong>
+                    <strong class="text-sm font-bold text-slate-900 dark:text-white inline-flex items-center gap-2">
+                      <Smartphone class="w-4 h-4 text-[#c43ec7]" /> Terminal en Salón (Tarjeta al Recoger)
+                    </strong>
                     <span class="text-[11px] font-bold text-purple-600 bg-purple-100 dark:bg-purple-950 px-2 py-0.5 rounded">En Mostrador</span>
                   </div>
                   <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -273,7 +279,9 @@
                 />
                 <div class="flex-1">
                   <div class="flex items-center justify-between">
-                    <strong class="text-sm font-bold text-slate-900 dark:text-white">💵 Efectivo en Salón</strong>
+                    <strong class="text-sm font-bold text-slate-900 dark:text-white inline-flex items-center gap-2">
+                      <Banknote class="w-4 h-4 text-emerald-500" /> Efectivo en Salón
+                    </strong>
                     <span class="text-[11px] font-bold text-purple-600 bg-purple-100 dark:bg-purple-950 px-2 py-0.5 rounded">En Mostrador</span>
                   </div>
                   <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -402,6 +410,7 @@
 
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue';
+import { useRouter } from 'vue-router';
 import { useAuthStore } from '../../stores/authStore';
 import { useCartStore } from '../../stores/cartStore';
 import {
@@ -416,9 +425,13 @@ import {
   FileText,
   Store,
   ArrowLeft,
+  Smartphone,
+  Banknote,
 } from 'lucide-vue-next';
 import { useToastStore } from '../../stores/toastStore';
+import Swal from 'sweetalert2';
 
+const router = useRouter();
 const authStore = useAuthStore();
 const cartStore = useCartStore();
 const toastStore = useToastStore();
@@ -470,6 +483,32 @@ const handleClearCart = () => {
 };
 
 const submitCheckout = async () => {
+  if (!authStore.isAuthenticated) {
+    const isDark = document.documentElement.classList.contains('dark');
+    Swal.fire({
+      icon: 'info',
+      title: 'Registro requerido',
+      text: 'Debes registrarte o iniciar sesión para guardar productos en tu carrito y hacer compras.',
+      showDenyButton: true,
+      showCancelButton: true,
+      confirmButtonText: 'Registrarme',
+      denyButtonText: 'Iniciar Sesión',
+      cancelButtonText: 'Cancelar',
+      confirmButtonColor: '#c43ec7',
+      denyButtonColor: '#3A113D',
+      cancelButtonColor: '#64748b',
+      background: isDark ? '#1e293b' : '#ffffff',
+      color: isDark ? '#f8fafc' : '#0f172a',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        router.push('/register');
+      } else if (result.isDenied) {
+        router.push('/login');
+      }
+    });
+    return;
+  }
+
   // Validaciones con Toast moderna
   if (!customerForm.name.trim()) {
     toastStore.warning('Nombre Requerido', {
