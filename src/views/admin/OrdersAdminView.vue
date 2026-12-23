@@ -194,8 +194,6 @@ const filteredOrders = computed(() => {
   return list;
 });
 
-const totalPages = computed(() => Math.ceil(filteredOrders.value.length / itemsPerPage.value) || 1);
-
 const paginatedOrders = computed(() => {
   const start = (currentPage.value - 1) * itemsPerPage.value;
   return filteredOrders.value.slice(start, start + itemsPerPage.value);

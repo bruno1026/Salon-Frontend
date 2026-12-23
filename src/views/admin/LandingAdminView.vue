@@ -187,7 +187,7 @@
       <!-- Teléfonos de Contacto -->
       <div style="margin-bottom: 1.5rem;">
         <label style="display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.4rem;" class="text-slate-700 dark:text-slate-300">Teléfonos de Contacto Informativo</label>
-        <div v-for="(p, idx) in landingForm.phones" :key="idx" style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+        <div v-for="(_p, idx) in landingForm.phones" :key="idx" style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
           <input v-model="landingForm.phones[idx]" type="text" style="flex: 1; padding: 0.5rem; border-radius: 6px; font-size: 0.9rem;" class="bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white" />
           <button @click="landingForm.phones.splice(idx, 1)" style="background: #ef4444; color: white; border: none; padding: 0.5rem 0.8rem; border-radius: 6px; cursor: pointer;">&times;</button>
         </div>
