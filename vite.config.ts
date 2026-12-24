@@ -20,6 +20,11 @@ export default defineConfig(({ mode }) => {
           target: 'http://127.0.0.1:3005',
           changeOrigin: true,
         },
+        '/socket.io': {
+          target: 'http://127.0.0.1:3005',
+          changeOrigin: true,
+          ws: true,
+        },
       },
     },
     build: {
