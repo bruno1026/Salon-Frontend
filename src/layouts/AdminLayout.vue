@@ -296,7 +296,9 @@ const calculateUnread = () => {
 
 const initSocketListener = () => {
   if (socket) return;
-  socket = io({ withCredentials: true });
+  socket = io(import.meta.env.VITE_SOCKET_URL || window.location.origin, {
+    withCredentials: true,
+  });
 
   socket.on('appointment:created', (data) => {
     notifications.value.unshift({

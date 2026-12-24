@@ -36,7 +36,9 @@ export const useAppointmentStore = defineStore('appointment', () => {
   const initSocket = () => {
     if (socket.value) return;
 
-    socket.value = io({ withCredentials: true });
+    socket.value = io(import.meta.env.VITE_SOCKET_URL || window.location.origin, {
+      withCredentials: true,
+    });
 
     socket.value.on('appointment:created', () => {
       fetchAppointments();

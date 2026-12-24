@@ -961,7 +961,9 @@ const fetchProducts = async () => {
 
 const initSocket = () => {
   if (socket) return;
-  socket = io({ withCredentials: true });
+  socket = io(import.meta.env.VITE_SOCKET_URL || window.location.origin, {
+    withCredentials: true,
+  });
 
   socket.on('stock:updated', (data) => {
     const prod = products.value.find((p) => p._id === data.productId);
